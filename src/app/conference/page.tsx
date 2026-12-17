@@ -53,9 +53,7 @@ export default function ConferencePage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button href={conference.registrationUrl} external>
-                Register for the Conference
-              </Button>
+              <RegisterAction />
             </div>
 
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -70,7 +68,7 @@ export default function ConferencePage() {
             </dl>
           </div>
 
-          <figure className="overflow-hidden rounded-2xl border border-brand-navy/10 shadow-sm">
+          <figure className="@container relative overflow-hidden rounded-2xl border border-brand-navy/10 shadow-sm">
             <Image
               src={conference.poster}
               alt={`${conference.title} — conference poster`}
@@ -79,6 +77,18 @@ export default function ConferencePage() {
               className="h-auto w-full"
               sizes="(min-width: 1024px) 48vw, 100vw"
             />
+            {conference.soldOut && (
+              // Sits in the poster's empty area beside the title; cqw keeps it
+              // in proportion to the poster at every width.
+              <p className="absolute left-[65%] top-[26%] w-[33%] -rotate-8 rounded-[1cqw] border-[0.6cqw] border-white bg-red-600 py-[1cqw] text-center font-bold uppercase leading-none text-white shadow-lg">
+                <span className="block text-[2.6cqw] tracking-widest">
+                  Tickets
+                </span>
+                <span className="mt-[0.6cqw] block text-[5.6cqw]">
+                  Sold out
+                </span>
+              </p>
+            )}
           </figure>
         </div>
       </section>
@@ -217,14 +227,29 @@ export default function ConferencePage() {
 
       {/* Final CTA */}
       <section className="border-t border-brand-navy/10 px-6 py-16 text-center">
-        <Button href={conference.registrationUrl} external>
-          Register for the Conference
-        </Button>
-        <p className="mt-4 text-sm text-brand-navy/60">
-          Registration closes {conference.registrationDeadline}
-        </p>
+        <RegisterAction />
+        {!conference.soldOut && (
+          <p className="mt-4 text-sm text-brand-navy/60">
+            Registration closes {conference.registrationDeadline}
+          </p>
+        )}
       </section>
     </div>
+  );
+}
+
+function RegisterAction() {
+  if (conference.soldOut) {
+    return (
+      <span className="inline-flex items-center rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white">
+        Tickets sold out
+      </span>
+    );
+  }
+  return (
+    <Button href={conference.registrationUrl} external>
+      Register for the Conference
+    </Button>
   );
 }
 
@@ -246,7 +271,17 @@ function ProgramRow({ item }: { item: ProgramItem }) {
         <span className="w-12 shrink-0 tabular-nums text-brand-navy/60">
           {item.time}
         </span>
-        <span className="font-medium">{item.label}</span>
+        <div>
+          <p className="font-medium">{item.label}</p>
+          {item.speaker && (
+            <p className="mt-1 text-sm">
+              <span className="font-semibold text-brand-navy">
+                {item.speaker.name}
+              </span>{" "}
+              {item.speaker.affiliation}
+            </p>
+          )}
+        </div>
       </li>
     );
   }
@@ -283,13 +318,25 @@ function ProgramRow({ item }: { item: ProgramItem }) {
 
   return (
     <li className="pt-4">
-      <div className="rounded-xl bg-brand-cream-deep/40 px-4 py-3 sm:px-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/60">
-          {item.label}
-        </p>
-        <p className="mt-1 font-semibold leading-snug text-brand-navy">
-          {item.title}
-        </p>
+      <div className="flex gap-4 rounded-xl bg-brand-cream-deep/40 px-4 py-4 sm:px-5">
+        <span className="w-12 shrink-0 tabular-nums text-brand-navy/60">
+          {item.time}
+        </span>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy/60">
+            {item.label}
+          </p>
+          <p className="mt-1 font-semibold leading-snug text-brand-navy">
+            {item.title}
+          </p>
+          <p className="mt-2 text-sm text-brand-navy/80">
+            Moderator:{" "}
+            <span className="font-semibold text-brand-navy">
+              {item.moderator.name}
+            </span>{" "}
+            {item.moderator.affiliation}
+          </p>
+        </div>
       </div>
       <ol className="mt-4 space-y-4">
         {item.talks.map((talk) => (

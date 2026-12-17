@@ -24,6 +24,7 @@ export const conference = {
   abstractDeadline: "September 23, 2026",
   registrationDeadline: "December 15, 2026",
   poster: "/images/RRPS_Conference_Invite.jpg",
+  soldOut: true,
   coordinator: {
     name: "Irit Veksler",
     role: "Conference Coordinator & Accessibility",
@@ -79,26 +80,53 @@ export type Talk = {
   affiliation: string;
 };
 
+export type Person = { name: string; affiliation: string };
+
 export type ProgramItem =
-  | { kind: "break"; time: string; label: string }
-  | { kind: "session"; label: string; title: string; talks: Talk[] }
+  | { kind: "break"; time: string; label: string; speaker?: Person }
+  | {
+      kind: "session";
+      time: string;
+      label: string;
+      title: string;
+      moderator: Person;
+      talks: Talk[];
+    }
   | {
       kind: "panel";
       time: string;
       title: string;
-      moderator: { name: string; affiliation: string };
+      moderator: Person;
       panelists: string;
     };
 
 export const program: ProgramItem[] = [
   { kind: "break", time: "08:15", label: "Registration" },
-  { kind: "break", time: "09:00", label: "Opening Words" },
-  { kind: "break", time: "09:10", label: "Overview of the field" },
+  {
+    kind: "break",
+    time: "09:00",
+    label: "Opening Words",
+    speaker: {
+      name: "Ophir Netzer & Dr. Lisa Simon",
+      affiliation: "University of Haifa",
+    },
+  },
+  {
+    kind: "break",
+    time: "09:10",
+    label: "Overview of the field",
+    speaker: { name: "Prof. Roy Salomon", affiliation: "University of Haifa" },
+  },
   {
     kind: "session",
+    time: "09:20",
     label: "Session 1",
     title:
       "From Acute Stress to Persistent State: Psychoactive Modulation of Stress Across Time and Biological Scales",
+    moderator: {
+      name: "Uri Monsonego",
+      affiliation: "Weizmann Institute of Science",
+    },
     talks: [
       {
         time: "09:20",
@@ -127,9 +155,14 @@ export const program: ProgramItem[] = [
   { kind: "break", time: "10:30", label: "Coffee Break" },
   {
     kind: "session",
+    time: "11:00",
     label: "Session 2",
     title:
       "Signatures of Healing: Physiological, Neural and Behavioral Markers in Psychedelic-Assisted Therapy",
+    moderator: {
+      name: "Dr. Lisa Simon",
+      affiliation: "University of Haifa",
+    },
     talks: [
       {
         time: "11:00",
@@ -172,53 +205,58 @@ export const program: ProgramItem[] = [
     },
     panelists: "Study participants",
   },
-  { kind: "break", time: "12:45", label: "Lunch" },
+  { kind: "break", time: "13:00", label: "Lunch" },
   {
     kind: "break",
-    time: "13:25",
+    time: "13:45",
     label: "Posters & Interactive Presentations" },
   {
     kind: "session",
+    time: "14:30",
     label: "Session 3",
     title: "Emerging Directions in Psychedelic Science",
+    moderator: {
+      name: "Jonathan Toledano",
+      affiliation: "Weizmann Institute of Science",
+    },
     talks: [
       {
-        time: "14:10",
+        time: "14:30",
         title:
           "Investigating the Molecular Basis of Psychedelic Therapeutic Decoupling: PKC Modulation Following Psilocybin–D-Serine Findings",
         speaker: "Tom Ben Tal",
         affiliation: "The Hebrew University of Jerusalem",
       },
       {
-        time: "14:25",
+        time: "14:45",
         title:
           "What Does the Therapeutic Relationship Add in Guided Psychedelic Experiences?",
         speaker: "Dr. Aaron Cherniak",
         affiliation: "The Hebrew University of Jerusalem",
       },
       {
-        time: "14:40",
+        time: "15:00",
         title:
           "Together in the Rabbit Hole: Attachment Dynamics in Esketamine Assisted Psychotherapy for Treatment Resistant Depression",
         speaker: "Lee Pardo Aviv",
         affiliation: "Reichman University",
       },
       {
-        time: "14:55",
+        time: "15:15",
         title:
           "The ConCrit Framework: Critical Brain Dynamics as a Unifying Mechanistic Account of Consciousness and Its Psychedelic Modulation",
         speaker: "Inbal Algom",
         affiliation: "Ben-Gurion University of the Negev",
       },
       {
-        time: "15:10",
+        time: "15:30",
         title:
           "Not Burned Out, Not Yet Ready: Mental Health Practitioners' (MHP) Willingness to Deliver Psychedelic-Assisted Therapy Ahead of Regulatory Approval",
         speaker: "Dr. Avigail Zucker",
         affiliation: "Ariel University",
       },
       {
-        time: "15:25",
+        time: "15:45",
         title:
           "Tracing Psychedelic Plasticity at the Level of Experience: A Longitudinal fMRI Study",
         speaker: "Amir Harari",
@@ -226,42 +264,40 @@ export const program: ProgramItem[] = [
       },
     ],
   },
-  { kind: "break", time: "15:40", label: "Coffee Break" },
+  { kind: "break", time: "16:00", label: "Coffee Break" },
   {
     kind: "session",
+    time: "16:30",
     label: "Session 4",
     title: "A Journey with Ayahuasca: From Plant to Ritual Across Cultures",
+    moderator: {
+      name: "Dana Bar-Zvi",
+      affiliation: "Weizmann Institute of Science",
+    },
     talks: [
       {
-        time: "16:05",
+        time: "16:30",
         title: "Elucidation and Reconstruction of β-Carboline Biosynthesis",
         speaker: "Dr. Let Kho Hao",
         affiliation: "Weizmann Institute of Science",
       },
       {
-        time: "16:20",
+        time: "16:45",
         title:
           "The Journey to Kosher Psychedelics: Ayahuasca Use in Ultra-Orthodox (Haredi) Communities in Israel and the United States",
-        speaker: "Dr. Yonatan David",
+        speaker: "Dr. Jonathan David",
         affiliation: "University of Haifa",
       },
       {
-        time: "16:35",
+        time: "17:00",
         title:
           "New Age Ultra-Orthodoxy: The Subjective Turn in Spirituality Among Haredi Who Drink Ayahuasca",
         speaker: "Michael Fine",
         affiliation: "Tel Aviv University",
       },
-      {
-        time: "16:50",
-        title:
-          "Revolutionizing with Antiquity: Glocalized Ayahuasca Rituals in Japan and Israel",
-        speaker: "Itamar Zadoff",
-        affiliation: "University of Haifa",
-      },
     ],
   },
-  { kind: "break", time: "17:05", label: "Joint Discussion & Questions" },
+  { kind: "break", time: "17:15", label: "Joint Discussion & Questions" },
   { kind: "break", time: "17:30", label: "Closing + Poster Award" },
 ];
 
@@ -274,7 +310,7 @@ export type Poster = {
 
 export const posterSession = {
   title: "Posters, Interactive Presentations & Stand",
-  time: "13:25–14:10",
+  time: "13:45–14:30",
   groups: [
     {
       label: "Posters",
@@ -373,7 +409,7 @@ export const posterSession = {
           number: "14",
           title:
             "Holding the Insight Lightly: Dialectical Behaviour Therapy as the Missing Epistemic Technology for Psychedelic-Assisted Therapy",
-          presenter: "Ortal Shinikamin",
+          presenter: "Dr. Ortal Shinikamin",
           affiliation: "Tel Aviv University",
         },
         {
@@ -390,27 +426,67 @@ export const posterSession = {
           presenter: "Asaf Firer",
           affiliation: "The Hebrew University of Jerusalem",
         },
+        {
+          number: "17",
+          title:
+            "A Proposed Protocol for a Psychiatric Longitudinal Ecological Study on Nightlife Substance Use and Its Effect on Psychophysiological Wellbeing (PsyLENS)",
+          presenter: "Dr. Allen Fishman",
+          affiliation:
+            "Psychedelic Research Center, National Institute of Mental Health (NIMH), Czech Republic",
+        },
+        {
+          number: "18",
+          title:
+            "The Nova Protocol: a comprehensive multimodal longitudinal study among civilian survivors of a mass trauma event",
+          presenter: "Shai Sayegh",
+          affiliation:
+            "University of Haifa",
+        },
+        {
+          number: "19",
+          title:
+            "The Effect of Psilocybin on Sleep Microstructure in Major Depressive Disorder: A Case Report",
+          presenter: "Neta Gill",
+          affiliation:
+            "Tel Aviv University",
+        },
+        {
+          number: "20",
+          title:
+            "Ibogaine-Assisted Interventions",
+          presenter: "Jonathan Sinyor",
+          affiliation:
+            "Israelis for Ibogaine",
+        },
+        {
+          number: "21",
+          title:
+            "Olfactory experiences during psychedelic states: a natural language processing study of chemosensory alterations in online communities",
+          presenter: "Liron Pinchover",
+          affiliation:
+            "Weizmann Institute of Science",
+        },
+        {
+          number: "22",
+          title:
+            "Surprising Variability in Tryptamine Profiles of Psilocybe cubensis Fruiting Bodies: Inter- and Intra-Strain Differences Across 14 Strains Cultivated Under Controlled Conditions",
+          presenter: "Amiel Sharchaton",
+          affiliation: "Tel-Hai University of Kiryat Shmona in the Galilee",
+        },
       ],
     },
     {
       label: "Interactive Presentations",
       items: [
         {
-          number: "17",
-          title:
-            "Surprising Variability in Tryptamine Profiles of Psilocybe cubensis Fruiting Bodies: Inter- and Intra-Strain Differences Across 14 Strains Cultivated Under Controlled Conditions",
-          presenter: "Amiel Sharchaton",
-          affiliation: "Tel-Hai University of Kiryat Shmona in the Galilee",
-        },
-        {
-          number: "18",
+          number: "23",
           title:
             "Ayahuasca Without the Ayahuasca: A Live Ceremony Simulation and Study Design Discussion on Attachment Repair After Combat Trauma",
           presenter: "Edo Maimon",
           affiliation: "University of Haifa",
         },
         {
-          number: "19",
+          number: "24",
           title:
             "When Minds Meet in Shared Space: EEG Hyperscanning During a Shared Psychedelic-Like VR Experience",
           presenter: "Tom Eshdat",
@@ -422,7 +498,7 @@ export const posterSession = {
       label: "Stand",
       items: [
         {
-          number: "20",
+          number: "25",
           title:
             "Hybrid Drug-Digital Therapies: Opportunities, Challenges, and Future Directions for Scalable Neurological and Neuropsychiatric Healthcare",
           presenter: "Prof. Amir Amedi",
